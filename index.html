@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nithyananthan S — Portfolio</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+
+  <!-- Three.js CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <!-- Portfolio Styles -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ════════════════════════════════════
+     CUSTOM CURSOR
+════════════════════════════════════ -->
+<div id="cur"></div>
+<div id="cur-ring"></div>
+
+<!-- ════════════════════════════════════
+     THREE.JS CANVAS
+════════════════════════════════════ -->
+<canvas id="bg"></canvas>
+
+<!-- ════════════════════════════════════
+     TOAST NOTIFICATION
+════════════════════════════════════ -->
+<div id="toast"></div>
+
+<!-- ════════════════════════════════════
+     NAVIGATION
+════════════════════════════════════ -->
+<nav id="nav">
+  <a href="#hero" class="nav-logo">Nithyananthan S</a>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ════════════════════════════════════
+     HERO SECTION
+════════════════════════════════════ -->
+<section id="hero">
+
+  <!-- Left: Text Content -->
+  <div class="hero-left">
+
+    <div class="hero-eyebrow">
+      Open to Opportunities · 2026
+      <div class="dot-blink"></div>
+    </div>
+
+    <!-- Name in Times New Roman — single line -->
+    <p class="hero-name">
+      Nithyananthan <span class="highlight">S</span>
+    </p>
+
+    <h1 class="hero-title">
+      UI/UX<br>
+      <strong>Designer &amp;<br>Developer</strong>
+    </h1>
+
+    <p class="hero-desc">
+      Final year <b>B.Tech IT student</b> passionate about building beautiful,
+      user-friendly digital products. Skilled in
+      <b>Python, HTML, CSS, MySQL</b> and <b>Figma</b>.
+    </p>
+
+    <div class="hero-btns">
+      <a href="#projects" class="btn-gold">
+        <span>View My Work</span>
+        <span>→</span>
+      </a>
+      <a href="#contact" class="btn-line">Hire Me</a>
+    </div>
+
+  </div>
+
+  <!-- Right: Animated Profile Image -->
+  <div class="hero-right">
+    <div class="profile-wrap">
+
+      <!-- Spinning orbit rings -->
+      <div class="ring-a"></div>
+      <div class="ring-b"></div>
+      <div class="ring-c"></div>
+
+      <!-- Avatar with animated SVG developer illustration -->
+      <div class="avatar-box">
+        <svg class="avatar-svg" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Background glow -->
+          <circle cx="70" cy="70" r="65" fill="url(#bgGlow)" opacity=".3"/>
+
+          <!-- Body -->
+          <ellipse cx="70" cy="105" rx="32" ry="22" fill="#1a1530"/>
+          <ellipse cx="70" cy="108" rx="28" ry="18" fill="#14203a"/>
+
+          <!-- Collar -->
+          <path d="M58 88 Q70 96 82 88 L80 95 Q70 100 60 95 Z" fill="#c9a84c" opacity=".6"/>
+
+          <!-- Head -->
+          <circle cx="70" cy="68" r="26" fill="#c8a882"/>
+
+          <!-- Hair -->
+          <path d="M44 64 Q46 42 70 42 Q94 42 96 64 Q90 52 70 52 Q50 52 44 64Z" fill="#1a0e05"/>
+          <path d="M52 50 Q70 40 88 50 Q80 44 70 44 Q60 44 52 50Z" fill="#2a1208"/>
+
+          <!-- Eyes (whites) -->
+          <ellipse cx="61" cy="67" rx="4"   ry="4.5" fill="white"/>
+          <ellipse cx="79" cy="67" rx="4"   ry="4.5" fill="white"/>
+
+          <!-- Pupils — animated left/right look -->
+          <circle cx="62" cy="68" r="2.5" fill="#1a0e05">
+            <animate attributeName="cx" values="61;63;61" dur="3s" repeatCount="indefinite"/>
+          </circle>
+          <circle cx="80" cy="68" r="2.5" fill="#1a0e05">
+            <animate attributeName="cx" values="79;81;79" dur="3s" repeatCount="indefinite"/>
+          </circle>
+
+          <!-- Eye shine -->
+          <circle cx="63" cy="66.5" r=".8" fill="white" opacity=".8"/>
+          <circle cx="81" cy="66.5" r=".8" fill="white" opacity=".8"/>
+
+          <!-- Eyebrows -->
+          <path d="M57 61 Q61 59 65 61" stroke="#1a0e05" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+          <path d="M75 61 Q79 59 83 61" stroke="#1a0e05" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+
+          <!-- Smile — animated -->
+          <path d="M63 76 Q70 82 77 76" stroke="#c8a882" stroke-width="1.5" stroke-linecap="round" fill="none">
+            <animate attributeName="d" values="M63 76 Q70 82 77 76;M63 75 Q70 80 77 75;M63 76 Q70 82 77 76" dur="4s" repeatCount="indefinite"/>
+          </path>
+
+          <!-- Laptop body -->
+          <rect x="42" y="110" width="56" height="32" rx="3" fill="#0d1120" stroke="#c9a84c" stroke-width=".8" opacity=".8"/>
+          <rect x="45" y="113" width="50" height="24" rx="2" fill="#0a1830"/>
+
+          <!-- Animated code lines -->
+          <rect x="48" y="117" width="20" height="1.5" rx=".75" fill="#c9a84c" opacity=".6">
+            <animate attributeName="width" values="20;30;20" dur="2s"   repeatCount="indefinite"/>
+          </rect>
+          <rect x="48" y="121" width="30" height="1.5" rx=".75" fill="#2dd4bf" opacity=".5">
+            <animate attributeName="width" values="30;18;30" dur="2.5s" repeatCount="indefinite"/>
+          </rect>
+          <rect x="48" y="125" width="25" height="1.5" rx=".75" fill="#c9a84c" opacity=".4">
+            <animate attributeName="width" values="25;35;25" dur="1.8s" repeatCount="indefinite"/>
+          </rect>
+          <rect x="48" y="129" width="16" height="1.5" rx=".75" fill="#2dd4bf" opacity=".3">
+            <animate attributeName="width" values="16;22;16" dur="3s"   repeatCount="indefinite"/>
+          </rect>
+
+          <!-- Cursor blink -->
+          <rect x="78" y="117" width="2" height="5" rx="1" fill="#c9a84c">
+            <animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/>
+          </rect>
+
+          <!-- Gradient definition -->
+          <defs>
+            <radialGradient id="bgGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%"   stop-color="#c9a84c"/>
+              <stop offset="100%" stop-color="transparent"/>
+            </radialGradient>
+          </defs>
+        </svg>
+
+        <div class="avatar-initials-badge">NS · Developer</div>
+      </div>
+
+      <!-- Floating skill tags -->
+      <div class="float-tag ft1">⌨ Python</div>
+      <div class="float-tag ft2">🎨 Figma</div>
+      <div class="float-tag ft3">💻 HTML/CSS</div>
+      <div class="float-tag ft4">🗄 MySQL</div>
+
+    </div>
+  </div>
+
+</section>
+
+<!-- Divider -->
+<div class="divider"></div>
+
+<!-- ════════════════════════════════════
+     ABOUT SECTION
+════════════════════════════════════ -->
+<section id="about">
+
+  <!-- Left: Bio & Stats -->
+  <div class="about-left reveal-left">
+    <div class="about-label">About Me</div>
+    <h2 class="about-heading">
+      Passionate about<br><em>craft &amp; code</em>
+    </h2>
+    <div class="about-body">
+      <p>
+        Final year <b>B.Tech Information Technology</b> student with a deep passion
+        for creating digital experiences that are both aesthetically refined and technically solid.
+      </p>
+      <p>
+        I bridge the gap between <b>design and development</b> — equally comfortable in
+        Figma prototyping and writing clean, efficient Python or front-end code.
+      </p>
+      <p>
+        Based in <b>Namakkal, Tamil Nadu</b>, currently seeking opportunities
+        to grow and contribute to meaningful projects.
+      </p>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-box reveal">
+        <div class="sn">4+</div>
+        <div class="sl">Projects</div>
+      </div>
+      <div class="stat-box reveal">
+        <div class="sn">7</div>
+        <div class="sl">Skills</div>
+      </div>
+      <div class="stat-box reveal">
+        <div class="sn">B.Tech</div>
+        <div class="sl">IT Degree</div>
+      </div>
+      <div class="stat-box reveal">
+        <div class="sn">∞</div>
+        <div class="sl">Passion</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right: Skill Bars -->
+  <div class="about-right reveal-right">
+    <div class="about-label">Skill Proficiency</div>
+    <div class="skill-bars">
+
+      <div class="sk-row">
+        <div class="sk-top">
+          <span class="sk-name"><span class="sk-icon">🐍</span> Python</span>
+          <span class="sk-pct">80%</span>
+        </div>
+        <div class="sk-track"><div class="sk-fill" data-w="80"></div></div>
+      </div>
+
+      <div class="sk-row">
+        <div class="sk-top">
+          <span class="sk-name"><span class="sk-icon">🌐</span> HTML &amp; CSS</span>
+          <span class="sk-pct">92%</span>
+        </div>
+        <div class="sk-track"><div class="sk-fill" data-w="92"></div></div>
+      </div>
+
+      <div class="sk-row">
+        <div class="sk-top">
+          <span class="sk-name"><span class="sk-icon">🗄️</span> MySQL</span>
+          <span class="sk-pct">72%</span>
+        </div>
+        <div class="sk-track"><div class="sk-fill" data-w="72"></div></div>
+      </div>
+
+      <div class="sk-row">
+        <div class="sk-top">
+          <span class="sk-name"><span class="sk-icon">✏️</span> UI/UX Design</span>
+          <span class="sk-pct">88%</span>
+        </div>
+        <div class="sk-track"><div class="sk-fill" data-w="88"></div></div>
+      </div>
+
+      <div class="sk-row">
+        <div class="sk-top">
+          <span class="sk-name"><span class="sk-icon">🖼️</span> Figma</span>
+          <span class="sk-pct">85%</span>
+        </div>
+        <div class="sk-track"><div class="sk-fill" data-w="85"></div></div>
+      </div>
+
+      <div class="sk-row">
+        <div class="sk-top">
+          <span class="sk-name"><span class="sk-icon">📊</span> MS Excel</span>
+          <span class="sk-pct">75%</span>
+        </div>
+        <div class="sk-track"><div class="sk-fill" data-w="75"></div></div>
+      </div>
+
+    </div>
+  </div>
+
+</section>
+
+<!-- Divider -->
+<div class="divider"></div>
+
+<!-- ════════════════════════════════════
+     PROJECTS SECTION
+════════════════════════════════════ -->
+<section id="projects">
+
+  <div class="sec-head reveal">
+    <div class="sec-label-wrap">
+      <div class="sec-label">Portfolio</div>
+      <h2 class="sec-title">Selected <em>Projects</em></h2>
+    </div>
+  </div>
+
+  <div class="proj-grid">
+
+    <!-- Project 1 -->
+    <div class="proj-card reveal">
+      <div class="proj-num">01 / 04</div>
+      <span class="proj-icon">📱</span>
+      <h3 class="proj-h">Login &amp; Signup UI</h3>
+      <p class="proj-p">
+        Modern mobile login interface with clean visual language, smooth
+        micro-interactions, and intuitive navigation that reduces new-user friction.
+      </p>
+      <div class="proj-tags">
+        <span class="ptag">Figma</span>
+        <span class="ptag">UI Design</span>
+        <span class="ptag">Mobile</span>
+      </div>
+      <div class="proj-arrow">↗</div>
+    </div>
+
+    <!-- Project 2 -->
+    <div class="proj-card reveal">
+      <div class="proj-num">02 / 04</div>
+      <span class="proj-icon">✉️</span>
+      <h3 class="proj-h">E-commerce Email Design</h3>
+      <p class="proj-p">
+        High-conversion HTML marketing email with strong visual hierarchy,
+        product spotlights, and persuasive call-to-action elements.
+      </p>
+      <div class="proj-tags">
+        <span class="ptag">HTML Email</span>
+        <span class="ptag">CSS</span>
+        <span class="ptag">Marketing</span>
+      </div>
+      <div class="proj-arrow">↗</div>
+    </div>
+
+    <!-- Project 3 -->
+    <div class="proj-card reveal">
+      <div class="proj-num">03 / 04</div>
+      <span class="proj-icon">🛍️</span>
+      <h3 class="proj-h">Shopping Website</h3>
+      <p class="proj-p">
+        End-to-end e-commerce concept — product browsing, cart flow and checkout —
+        built with clean HTML/CSS and a user-first design approach.
+      </p>
+      <div class="proj-tags">
+        <span class="ptag">HTML</span>
+        <span class="ptag">CSS</span>
+        <span class="ptag">UX Flow</span>
+      </div>
+      <div class="proj-arrow">↗</div>
+    </div>
+
+    <!-- Project 4 -->
+    <div class="proj-card reveal">
+      <div class="proj-num">04 / 04</div>
+      <span class="proj-icon">⛽</span>
+      <h3 class="proj-h">Fuel Delivery App</h3>
+      <p class="proj-p">
+        Figma prototype for on-demand fuel delivery — real-time tracking interface,
+        order management, and a seamless service-request user flow.
+      </p>
+      <div class="proj-tags">
+        <span class="ptag">Figma</span>
+        <span class="ptag">Prototype</span>
+        <span class="ptag">App Design</span>
+      </div>
+      <div class="proj-arrow">↗</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Divider -->
+<div class="divider"></div>
+
+<!-- ════════════════════════════════════
+     SKILLS SECTION
+════════════════════════════════════ -->
+<section id="skills">
+
+  <!-- Left: heading -->
+  <div class="skills-left reveal-left">
+    <div class="about-label">Toolbox</div>
+    <h2 class="about-heading" style="font-size: clamp(2rem, 3.5vw, 3.2rem);">
+      Technologies<br>&amp; <em>Tools I Use</em>
+    </h2>
+    <p style="font-size:.88rem;line-height:1.85;color:var(--muted);margin-top:16px;">
+      A curated set of skills built through coursework, personal projects,
+      and continuous self-learning. Each tool chosen for purpose and craft.
+    </p>
+  </div>
+
+  <!-- Right: skill grid -->
+  <div class="skills-right reveal-right">
+    <div class="hex-grid">
+      <div class="hex-cell"><div class="hex-icon">🐍</div><div class="hex-lbl">Python</div></div>
+      <div class="hex-cell"><div class="hex-icon">🌐</div><div class="hex-lbl">HTML</div></div>
+      <div class="hex-cell"><div class="hex-icon">🎨</div><div class="hex-lbl">CSS</div></div>
+      <div class="hex-cell"><div class="hex-icon">🗄️</div><div class="hex-lbl">MySQL</div></div>
+      <div class="hex-cell"><div class="hex-icon">✏️</div><div class="hex-lbl">UI/UX</div></div>
+      <div class="hex-cell"><div class="hex-icon">🖼️</div><div class="hex-lbl">Figma</div></div>
+      <div class="hex-cell" style="grid-column: span 2;">
+        <div class="hex-icon">📊</div>
+        <div class="hex-lbl">MS Excel</div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- Divider -->
+<div class="divider"></div>
+
+<!-- ════════════════════════════════════
+     CONTACT SECTION
+════════════════════════════════════ -->
+<section id="contact">
+
+  <!-- Left: Info -->
+  <div class="contact-left reveal-left">
+    <div class="about-label">Contact</div>
+    <h2 class="big-heading">
+      Let's <em>create</em><br>something<br>great together
+    </h2>
+    <div class="c-list">
+      <div class="c-row">
+        <div class="c-ico">📞</div>
+        <div class="c-txt">
+          <small>Phone</small>
+          <span>+91 98427 97518</span>
+        </div>
+      </div>
+      <div class="c-row">
+        <div class="c-ico">📧</div>
+        <div class="c-txt">
+          <small>Email</small>
+          <span><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="f4879a9d809c8d959a959a809c959ac5ccb49399959d98da979b99">[email&#160;protected]</a></span>
+        </div>
+      </div>
+      <div class="c-row">
+        <div class="c-ico">📍</div>
+        <div class="c-txt">
+          <small>Location</small>
+          <span>Namakkal, Tamil Nadu, India</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right: Form — sends to snithyananthan18@gmail.com -->
+  <div class="reveal-right">
+    <div class="contact-form" id="contactForm">
+
+      <div class="f-row2">
+        <div class="fg">
+          <label>Your Name *</label>
+          <input type="text"   id="fname"    placeholder="Full Name"           required>
+        </div>
+        <div class="fg">
+          <label>Email Address *</label>
+          <input type="email"  id="femail"   placeholder="you@email.com"       required>
+        </div>
+      </div>
+
+      <div class="fg">
+        <label>Phone (optional)</label>
+        <input type="tel"    id="fphone"   placeholder="+91 00000 00000">
+      </div>
+
+      <div class="fg">
+        <label>Subject *</label>
+        <input type="text"   id="fsubject" placeholder="Project Inquiry / Job Opportunity / Collaboration" required>
+      </div>
+
+      <div class="fg">
+        <label>Message *</label>
+        <textarea id="fmessage" placeholder="Tell me about your project, idea, or opportunity..."></textarea>
+      </div>
+
+      <button class="send-btn" id="sendBtn" type="button" onclick="sendMessage()">
+        <span id="btnTxt">Send Message</span>
+        <span>✦</span>
+      </button>
+
+    </div>
+  </div>
+
+</section>
+
+<!-- ════════════════════════════════════
+     FOOTER
+════════════════════════════════════ -->
+<footer>
+  <span class="footer-name">Nithyananthan S</span>
+  <p>© 2026 · All rights reserved</p>
+  <p class="footer-small">Built with Times New Roman &amp; passion ♥</p>
+</footer>
+
+<!-- ════════════════════════════════════
+     JAVASCRIPT — loaded at end of body
+═══════════�
